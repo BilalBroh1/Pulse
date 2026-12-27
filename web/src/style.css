@@ -1,0 +1,321 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #0b1119;
+  color: #f2f6fd;
+  font:
+    14px "Inter Variable",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header {
+  background: #101822;
+  border-bottom: 1px solid #23303e;
+}
+nav,
+main {
+  max-width: 1260px;
+  margin: auto;
+  padding: 0 4%;
+}
+nav,
+nav b,
+.row,
+h3,
+a,
+.title strong,
+.event,
+.health,
+.health div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {
+  height: 70px;
+  gap: 24px;
+}
+nav b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+nav b svg {
+  background: #5aefbc;
+  color: #09261c;
+  padding: 5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+nav span,
+small,
+p,
+.caption,
+.metrics,
+.health div {
+  color: #9aaabe;
+  font-size: 13px;
+}
+nav span {
+  margin-right: auto;
+  padding-left: 20px;
+  border-left: 1px solid #334151;
+}
+a {
+  color: #bac7db;
+  text-decoration: none;
+  font-size: 13px;
+  gap: 5px;
+}
+a:hover {
+  color: white;
+}
+svg {
+  width: 17px;
+  height: 17px;
+}
+.row {
+  justify-content: space-between;
+}
+.title {
+  margin: 32px 0 24px;
+}
+h1,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -1px;
+  font-weight: 650;
+}
+p {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.title strong {
+  font-size: 13px;
+  font-weight: 550;
+}
+.cards,
+.split,
+.metrics,
+.buttons {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.split {
+  grid-template-columns: minmax(0, 1.8fr) minmax(325px, 1fr);
+  margin: 16px 0;
+}
+section {
+  border-radius: 15px;
+  border: 1px solid #263342;
+  background: #121c28;
+  padding: 21px;
+  min-width: 0;
+}
+h3 {
+  font-size: 15px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+h3 svg {
+  color: #9daec4;
+}
+.pill {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: 550;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+.healthy {
+  color: #55e7b4;
+}
+.down,
+.stale {
+  color: #ff8488;
+}
+.slow {
+  color: #ffbf61;
+}
+.metrics {
+  margin: 22px 0 17px;
+  font-size: 12px;
+  gap: 8px;
+  grid-template-columns: 1.2fr 1fr 0.6fr;
+}
+.metrics b {
+  display: block;
+  color: #f2f6fd;
+  font-size: 21px;
+  letter-spacing: -0.7px;
+  margin-top: 5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.strip {
+  display: flex;
+  gap: 2px;
+}
+i {
+  height: 23px;
+  flex: 1;
+  background: currentColor;
+  color: #293747;
+  border-radius: 2px;
+}
+.caption,
+small {
+  font-size: 11px;
+}
+.caption {
+  margin-top: 9px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 19px 0;
+  font-size: 12px;
+}
+.plot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+text {
+  font-size: 11px;
+  fill: #94a6bc;
+}
+button,
+select {
+  font: inherit;
+  font-weight: 550;
+  font-size: 13px;
+  padding: 12px;
+  color: inherit;
+  border: 1px solid #344357;
+  border-radius: 9px;
+  cursor: pointer;
+  background: #0d1520;
+  width: 100%;
+}
+select {
+  margin: 17px 0 12px;
+}
+.buttons {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+button {
+  background: #35242e;
+  color: #ff989d;
+  border-color: #61313f;
+}
+button + button {
+  color: #ffcd80;
+  background: #302923;
+  border-color: #564331;
+}
+.restore {
+  background: #55e7b4;
+  color: #0e3027;
+  margin: 12px 0;
+  border: none;
+}
+button:hover {
+  filter: brightness(1.17);
+}
+.health {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.health div {
+  font-size: 12px;
+}
+meter {
+  width: 7vw;
+  height: 12px;
+  accent-color: #60dcbc;
+}
+meter::-webkit-meter-bar {
+  background: #263546;
+  border: 0;
+}
+meter::-webkit-meter-optimum-value {
+  background: #5cd9cf;
+}
+.list {
+  max-height: 245px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.event {
+  font-size: 12px;
+  border-top: 1px solid #263342;
+  padding: 14px 0;
+}
+.event div {
+  margin-right: auto;
+}
+.event div small {
+  display: block;
+  margin-top: 5px;
+}
+main {
+  padding-bottom: 36px;
+}
+@media (max-width: 950px) {
+  .split {
+    grid-template-columns: 100%;
+  }
+  .cards {
+    gap: 8px;
+  }
+  .cards section {
+    padding: 13px;
+  }
+  .metrics b {
+    font-size: 16px;
+  }
+  .health {
+    gap: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .cards {
+    grid-template-columns: 100%;
+  }
+  nav span {
+    display: none;
+  }
+  nav b {
+    margin-right: auto;
+  }
+  nav {
+    gap: 10px;
+  }
+  .title,
+  .health {
+    flex-direction: column;
+    align-items: start;
+  }
+  .health meter {
+    width: 45vw;
+  }
+  .metrics b {
+    font-size: 21px;
+  }
+  .cards section {
+    padding: 18px;
+  }
+  a {
+    font-size: 11px;
+  }
+}

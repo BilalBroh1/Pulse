@@ -1,0 +1,53 @@
+name: pulse
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: pulse_local
+      POSTGRES_DB: pulse
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres -d pulse"]
+      interval: 2s
+      timeout: 4s
+      retries: 20
+  targets:
+    image: pulse-local
+    pull_policy: never
+    command: ["uvicorn","app.targets:app","--host","0.0.0.0","--no-access-log"]
+  api:
+    image: pulse-local
+    build: .
+    environment:
+      DATABASE_URL: postgresql://postgres:pulse_local@db/pulse
+    ports: ["127.0.0.1:3300:3200"]
+    depends_on:
+      db:
+        condition: service_healthy
+      targets:
+        condition: service_started
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./ops/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./ops/rules.yml:/etc/prometheus/rules.yml:ro
+      - metrics:/prometheus
+  grafana:
+    image: grafana/grafana:12.1.1
+    ports: ["127.0.0.1:3301:3000"]
+    environment:
+      NO_PROXY: "prometheus,localhost,127.0.0.1"
+      no_proxy: "prometheus,localhost,127.0.0.1"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./ops/provisioning:/etc/grafana/provisioning:ro
+      - ./ops/dashboard.json:/var/lib/grafana/dashboards/pulse.json:ro
+volumes:
+  data:
+  metrics:

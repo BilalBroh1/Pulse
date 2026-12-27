@@ -1,0 +1,10 @@
+groups:
+  - name: availability
+    rules:
+      - alert: ServiceIncident
+        expr: pulse_incident == 1
+        annotations:
+          summary: "{{ $labels.service }} needs attention"
+      - alert: MonitorOffline
+        expr: up{job="pulse"} == 0 or time() - pulse_last_check_seconds > 10 or absent(pulse_last_check_seconds)
+        for: 10s
